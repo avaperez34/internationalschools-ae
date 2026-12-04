@@ -12,6 +12,8 @@
     ${row('Curriculum', s=>E(s.curriculum_raw||s.curricula.join(', ')))}
     ${row('Rating', s=>s.rating&&s.rating.value?ISA.ratingBadge(s)+`<div class="note">${E(s.rating.authority)}${s.rating.year?' · '+E(s.rating.year):''}</div>`:'')}
     ${row('Annual tuition', s=>s.fees?`<b>${ISA.feeText(s).v}</b><div class="note">${E(s.fees.year)}</div>`:'')}
+    ${row('Languages taught', s=>(s.languages||[]).map(E).join('<br>'))}
+    ${row('Language of instruction', s=>E(s.language_instruction||''))}
     ${row('Grades', s=>E(s.grades))}
     ${row('Gender', s=>E(s.gender))}
     ${row('Students', s=>s.students?s.students.toLocaleString('en-US'):'')}

@@ -43,8 +43,9 @@
         ${fact('Gender', E(s.gender))}
         ${fact('Students', s.students?s.students.toLocaleString('en-US'):'')}
         ${fact('Established', E(s.established))}
-        ${fact('Languages', '')}
-      </dl><p class="note">Arabic is a compulsory subject for all students in UAE private schools, and Islamic Education for Muslim students. Other language offers are not published in regulator data; check with the school.</p></div>
+        ${fact('Language of instruction', E(s.language_instruction||''))}
+        ${fact('Languages taught', (s.languages||[]).length?`<div class="lang-list">${s.languages.map(l=>`<span class="tag">${E(l)}</span>`).join('')}</div>`:'')}
+      </dl>${(s.languages_sources||[]).length?`<p class="note">Languages as listed on the school's own website: ${s.languages_sources.map((x,i)=>`<a href="${E(x.url)}" target="_blank" rel="noopener nofollow">source${s.languages_sources.length>1?' '+(i+1):''}</a>`).join(', ')}. Offers vary by grade; check with the school.</p>`:''}<p class="note">Arabic is a compulsory subject for all students in UAE private schools, and Islamic Education for Muslim students.${(s.languages||[]).length?'':" This school's website does not list its other languages in a way we could verify; check with the school."}</p></div>
       <div class="panel"><h2>Annual tuition fees</h2>${feeHtml}</div>
       <div class="panel"><h2>Inspection rating</h2>${ratingHtml}</div>
       <div class="panel"><h2>Group &amp; partnerships</h2>${parts}</div>
