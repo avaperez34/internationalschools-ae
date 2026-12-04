@@ -10,7 +10,7 @@ var STOP = new RegExp('^(?:'+('a an the and or of to in on at near with for from
  'around about between max maximum min minimum least up upto per year yearly month annual aed usd sar qar bhd omr kwd dollar dollars dirham dirhams '+
  'million thousand rated rating ratings fee fees tuition price prices priced cost costs curriculum curricula language languages teach teaches teaching taught '+
  'school schools project projects development developments community communities property properties real estate new gulf gcc middle east area areas city cities '+
- 'country countries type types status handover delivery delivered lowest highest sorted option options recommend suggestions suggest').split(' ').join('|')+')$');
+ 'country countries type types status handover delivery delivered lowest highest sorted option options recommend suggestions suggest something anything everything stuff things thing').split(' ').join('|')+')$');
 
 /* ---- shared parsing helpers ---- */
 var MULT = {k:1e3,thousand:1e3,m:1e6,mn:1e6,million:1e6,b:1e9,billion:1e9};
@@ -44,6 +44,7 @@ function parseMoney(q){
 function take(q, re){ var m=q.match(re); return m ? {hit:m, rest:q.replace(re,' ')} : null; }
 function tokens(rest){ return rest.split(/[^a-z0-9\u0600-\u06ff'\-]+/).filter(function(t){ return t && t.length>1 && !STOP.test(t) && !/^(in|and|of|or)$/.test(t); }); }
 function stem(t){ return t.replace(/'s$/,'').replace(/ies$/,'y').replace(/s$/,''); }
+function wordRe(w){ var b=stem(w).replace(/[.*+?^${}()|[\]\\]/g,'\\$&'); return new RegExp('(?:^|[^a-z0-9])'+b+'(?:s|es|ies|y)?(?![a-z0-9])'); }
 function fmtN(n){ return Math.round(n).toLocaleString('en-US'); }
 
 /* ---- UI ---- */
@@ -73,7 +74,7 @@ var CSS = [
 '.inf-form button{flex:none;font:inherit;font-weight:700;border:0;border-radius:999px;padding:0 16px;background:linear-gradient(135deg,#6A3DF0,#E5447F 60%,#FF8A3D);color:#fff;cursor:pointer}',
 '.inf-foot{padding:5px 12px 8px;text-align:center;font-size:11.5px;color:#7a808c;background:#fff}',
 '@media (max-width:640px){.inf-btn{right:12px;bottom:12px;width:56px;height:56px;padding:0;justify-content:center}.inf-btn img{width:42px}.inf-btn .inf-lbl{display:none}',
-' .inf-btn.inf-up{bottom:84px}.inf-panel{left:8px;right:8px;width:auto;max-width:none;bottom:8px;height:min(78vh,calc(100vh - 24px));height:min(78dvh,calc(100dvh - 24px))}.inf-btn.inf-hide{display:none}}',
+'.inf-panel{left:8px;right:8px;width:auto;max-width:none;bottom:8px;height:min(78vh,calc(100vh - 24px));height:min(78dvh,calc(100dvh - 24px))}.inf-btn.inf-hide{display:none}}',
 '@media (prefers-reduced-motion:reduce){.inf-btn{transition:none}}'
 ].join('\n');
 
@@ -81,7 +82,7 @@ function boot(SITE){
   var st=document.createElement('style'); st.textContent=CSS; document.head.appendChild(st);
   var btn=document.createElement('button'); btn.type='button'; btn.className='inf-btn'; btn.setAttribute('aria-label','Ask Infinitle, the assistant'); btn.setAttribute('aria-expanded','false'); btn.setAttribute('aria-controls','inf-panel');
   btn.innerHTML='<img src="assets/img/infinitle-logo.svg" alt="" width="46" height="32"><span class="inf-lbl">Ask Infinitle</span>';
-  var pan=document.createElement('section'); pan.className='inf-panel'; pan.id='inf-panel'; pan.setAttribute('role','dialog'); pan.setAttribute('aria-label','Infinitle assistant');
+  var pan=document.createElement('div'); pan.className='inf-panel'; pan.id='inf-panel'; pan.setAttribute('role','dialog'); pan.setAttribute('aria-label','Infinitle assistant');
   pan.innerHTML='<div class="inf-head"><div class="inf-logo"><img src="assets/img/infinitle-logo.svg" alt="" width="42" height="29"></div><div><b>Infinitle</b><small>'+esc(SITE.tagline)+'</small></div><button type="button" class="inf-x" aria-label="Close assistant">&times;</button></div>'+
    '<div class="inf-log" role="log" aria-live="polite"></div>'+
    '<form class="inf-form" autocomplete="off"><input type="text" name="q" placeholder="'+esc(SITE.placeholder)+'" aria-label="Ask Infinitle a question" maxlength="200"><button type="submit">Ask</button></form>'+
@@ -113,7 +114,7 @@ function boot(SITE){
   }
   /* lift the button above this site's fixed compare bar on small screens */
   var bar=document.querySelector('.compare-bar,.tray');
-  if(bar && window.MutationObserver){ var sync=function(){ btn.classList.toggle('inf-up', bar.classList.contains('show')); }; new MutationObserver(sync).observe(bar,{attributes:true,attributeFilter:['class']}); sync(); }
+  if(bar && window.MutationObserver){ var sync=function(){ var up=bar.classList.contains('show') && window.matchMedia('(max-width:640px)').matches; btn.style.bottom= up ? (bar.offsetHeight+28)+'px' : ''; }; new MutationObserver(sync).observe(bar,{attributes:true,attributeFilter:['class']}); window.addEventListener('resize',sync); sync(); }
 }
 window.__infinitleBoot = boot;
 /* ---- InternationalSchools.ae adapter ---- */
@@ -127,7 +128,7 @@ var BUDGETS=[15000,25000,40000,60000,80000,100000];
 function feeLow(s){ var f=s.fees; return f? (f.min!=null?f.min:(f.avg!=null?f.avg:f.max)) : null; }
 function feeHigh(s){ var f=s.fees; return f? (f.max!=null?f.max:(f.avg!=null?f.avg:f.min)) : null; }
 function feeText(s){ var f=s.fees; if(!f||feeLow(s)==null) return 'Fees not published';
-  var y=f.year?' ('+f.year+')':''; if(f.min&&f.max&&f.min!==f.max) return 'AED '+fmtN(f.min)+' to '+fmtN(f.max)+' a year'+y; if(f.avg) return 'AED '+fmtN(f.avg)+' a year (average)'+y; return 'AED '+fmtN(f.min||f.max)+' a year'+y; }
+  var y=(f.year&&/^\d{4}(-\d{2,4})?$/.test(f.year))?' ('+f.year+')':''; if(f.min&&f.max&&f.min!==f.max) return 'AED '+fmtN(f.min)+' to '+fmtN(f.max)+' a year'+y; if(f.avg) return 'AED '+fmtN(f.avg)+' a year (average)'+y; return 'AED '+fmtN(f.min||f.max)+' a year'+y; }
 function ratingOf(s){ return s.rating&&s.rating.value ? s.rating.value : ''; }
 
 function answer(raw,D){
@@ -178,7 +179,7 @@ function answer(raw,D){
   // leftover words: names, areas, groups. Words that match nothing are dropped and reported.
   var used=[], ignored=[], scoreMap={};
   function hay(s){ return (s._h||(s._h=(s.name+' '+(s.area||'')+' '+s.emirate+' '+(s.partnerships||[]).map(function(p){return p.name}).join(' ')).toLowerCase())); }
-  toks.forEach(function(w){ var sw=stem(w); var next=pool.filter(function(s){ return hay(s).indexOf(sw)>=0; });
+  toks.forEach(function(w){ var re=wordRe(w); var next=pool.filter(function(s){ return re.test(hay(s)); });
     if(next.length){ pool=next; used.push(w); } else ignored.push(w); });
   if(toks.length && !used.length && !structured){ return {html:'<p>I couldn&rsquo;t find a school matching &ldquo;'+esc(raw)+'&rdquo; in our directory. Try an emirate, a curriculum or a school name, or use the filters on the directory page.</p><a class="inf-all" href="index.html#directory">Open the directory filters &rarr;</a>'}; }
   if(used.length) chips.push('Name or area: '+used.join(', '));
@@ -196,11 +197,11 @@ function answer(raw,D){
   var top=pool.slice(0,5), n=pool.length;
   var html=intHtml(chips)+'<p>I found <b>'+n+'</b> school'+(n>1?'s':'')+' in the directory'+(n>5?'. Here are the top 5:':':')+'</p>';
   top.forEach(function(s){
-    var bits=[[s.area,s.emirate].filter(Boolean).join(', '), (s.curricula||[]).join(', '), ratingOf(s)||'Not rated', feeText(s)];
+    var ar=(s.area||'').replace(/\s·\s/g,', '); var loc=(ar.toLowerCase().indexOf(s.emirate.toLowerCase())>=0)?ar:[ar,s.emirate].filter(Boolean).join(', '); var bits=[loc, (s.curricula||[]).join(', '), ratingOf(s)||'Not rated', feeText(s)];
     if(f.lang.length) bits.splice(2,0,'Languages: '+(s.languages||[]).join(', '));
     html+='<a class="inf-res" href="school.html?id='+encodeURIComponent(s.id)+'"><b>'+esc(s.name)+'</b><span>'+esc(bits.filter(Boolean).join(' · '))+'</span></a>';
   });
-  var link=seeAll(f,used);
+  var link=alAin?'':seeAll(f,used);
   if(link) html+='<a class="inf-all" href="'+esc(link)+'">See all '+n+' in the directory &rarr;</a>';
   var notes=[];
   if(noFee) notes.push(noFee+' more school'+(noFee>1?'s':'')+' match the other conditions but don&rsquo;t publish fees.');
