@@ -36,3 +36,6 @@ const ISA = (() => {
   document.addEventListener('DOMContentLoaded', menu);
   return {load, esc, aed, feeLow, feeHigh, feeText, ratingBadge, initials, RATING_ORDER, compareList, setCompare};
 })();
+
+/* Infinitle assistant (loads the in-browser chat widget) */
+(function(){var s=document.createElement('script');s.src='assets/js/infinitle.js';s.defer=true;document.head.appendChild(s);})();
