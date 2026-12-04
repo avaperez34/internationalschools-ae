@@ -189,3 +189,7 @@ table.t td.n{text-align:right;font-variant-numeric:tabular-nums}
   section{padding:52px 0}
   .grid{grid-template-columns:1fr}
 }
+
+.langs{font-size:13px;color:var(--ink-3);line-height:1.45}
+.langs span{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:600;margin-right:4px}
+.lang-list{display:flex;flex-wrap:wrap;gap:6px}
