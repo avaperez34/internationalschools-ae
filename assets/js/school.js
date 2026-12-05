@@ -8,9 +8,19 @@
   document.title = `${s.name} – ${s.emirate} | Fees, curriculum & rating | InternationalSchools.ae`;
   const md = document.querySelector('meta[name=description]');
   if(md) md.setAttribute('content', `${s.name}, ${[s.area,s.emirate].filter(Boolean).join(', ')}: ${s.curricula.join(', ')||'curriculum'}${s.rating&&s.rating.value?', rated '+s.rating.value+' by '+s.rating.authority.split(' ')[0]:''}${s.fees?', annual fees from regulator data':''}.`);
-  const ld = {"@context":"https://schema.org","@type":"School","name":s.name,"address":{"@type":"PostalAddress","addressLocality":s.area||s.emirate,"addressRegion":s.emirate,"addressCountry":"AE"}};
-  if(s.website) ld.url=s.website; if(s.phone) ld.telephone=s.phone; if(s.lat&&s.lng) ld.geo={"@type":"GeoCoordinates","latitude":s.lat,"longitude":s.lng};
-  const sc=document.createElement('script'); sc.type='application/ld+json'; sc.textContent=JSON.stringify(ld); document.head.appendChild(sc);
+  const pageUrl='https://internationalschools.ae/school.html?id='+encodeURIComponent(s.id);
+  const addr={"@type":"PostalAddress","addressRegion":s.emirate,"addressCountry":"AE"};
+  if(s.area) addr.addressLocality=s.area;
+  const ld={"@context":"https://schema.org","@type":"School","name":s.name,"url":pageUrl,"address":addr};
+  if(s.website) ld.sameAs=s.website; if(s.phone) ld.telephone=s.phone; if(s.email) ld.email=s.email;
+  if(s.lat&&s.lng) ld.geo={"@type":"GeoCoordinates","latitude":s.lat,"longitude":s.lng};
+  const crumbs={"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[
+    {"@type":"ListItem","position":1,"name":"Home","item":"https://internationalschools.ae/"},
+    {"@type":"ListItem","position":2,"name":s.emirate,"item":"https://internationalschools.ae/index.html?emirate="+encodeURIComponent(s.emirate)+"#directory"},
+    {"@type":"ListItem","position":3,"name":s.name,"item":pageUrl}
+  ]};
+  function addLd(obj){ const sc=document.createElement('script'); sc.type='application/ld+json'; sc.textContent=JSON.stringify(obj); document.head.appendChild(sc); }
+  addLd(ld); addLd(crumbs);
 
   const f = s.fees, ft = ISA.feeText(s);
   let feeHtml = `<div class="big-fee">${ft.v}</div><div class="note">${f?E(f.basis)+' · '+E(f.year):''}</div>`;
