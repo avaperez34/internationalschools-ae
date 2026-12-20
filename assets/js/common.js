@@ -4,7 +4,7 @@ const ISA = (() => {
   const RATING_ORDER = {'Outstanding':5,'Very Good':4,'Good':3,'Acceptable':2,'Weak':1,'Very Weak':0};
   async function load(){
     if(cache) return cache;
-    const r = await fetch('data/schools.json', {cache:'no-cache'});
+    const r = await fetch('/data/schools.json', {cache:'no-cache'});
     cache = await r.json();
     return cache;
   }

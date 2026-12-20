@@ -86,11 +86,11 @@
     const loc = [s.area, s.emirate].filter(Boolean).join(', ');
     return `<article class="card">
       <div class="top"><div class="mono" aria-hidden="true">${ISA.esc(ISA.initials(s.name))}</div>
-        <div style="flex:1;min-width:0"><h3><a href="school.html?id=${encodeURIComponent(s.id)}">${ISA.esc(s.name)}</a></h3><div class="loc">${ISA.esc(loc)}</div></div></div>
+        <div style="flex:1;min-width:0"><h3><a href="${(/^ar\b/i.test(document.documentElement.lang||'')?'/ar/':'/')}school/${encodeURIComponent(s.id)}.html">${ISA.esc(s.name)}</a></h3><div class="loc">${ISA.esc(loc)}</div></div></div>
       <div class="tags">${s.curricula.map(c=>`<span class="tag cur">${ISA.esc(c)}</span>`).join('') || (s.curriculum_raw?`<span class="tag cur">${ISA.esc(s.curriculum_raw)}</span>`:'<span class="tag">Curriculum not published</span>')}${s.grades?`<span class="tag">${ISA.esc(s.grades.length>22?s.grades.slice(0,22)+'…':s.grades)}</span>`:''}</div>
       ${(s.languages||[]).length?`<div class="langs" title="Languages taught, from the school's website"><span>Languages</span> ${ISA.esc(s.languages.join(' · '))}</div>`:''}
       <div style="display:flex;justify-content:space-between;align-items:center;gap:8px">${ISA.ratingBadge(s)}<label class="cmp"><input type="checkbox" data-id="${s.id}" ${cmp?'checked':''}> Compare</label></div>
-      <div class="fee"><div><div class="v">${f.v}</div><div class="y">${ISA.esc(f.y||'')}</div></div><a class="btn btn-line" style="padding:8px 14px;font-size:13px" href="school.html?id=${encodeURIComponent(s.id)}">Details</a></div>
+      <div class="fee"><div><div class="v">${f.v}</div><div class="y">${ISA.esc(f.y||'')}</div></div><a class="btn btn-line" style="padding:8px 14px;font-size:13px" href="${(/^ar\b/i.test(document.documentElement.lang||'')?'/ar/':'/')}school/${encodeURIComponent(s.id)}.html">Details</a></div>
     </article>`;
   }
   function render(){

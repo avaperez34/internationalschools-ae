@@ -209,7 +209,7 @@ function answer(raw,D){
   top.forEach(function(s){
     var ar=(s.area||'').replace(/\s·\s/g,', '); var loc=(ar.toLowerCase().indexOf(s.emirate.toLowerCase())>=0)?ar:[ar,s.emirate].filter(Boolean).join(', '); var bits=[loc, (s.curricula||[]).join(', '), ratingOf(s)||'Not rated', feeText(s)];
     if(f.lang.length) bits.splice(2,0,'Languages: '+(s.languages||[]).join(', '));
-    html+='<a class="inf-res" href="school.html?id='+encodeURIComponent(s.id)+'"><b>'+esc(s.name)+'</b><span>'+esc(bits.filter(Boolean).join(' · '))+'</span></a>';
+    html+='<a class="inf-res" href="'+(/^ar\b/i.test(document.documentElement.lang||'')?'/ar/':'/')+'school/'+encodeURIComponent(s.id)+'.html"><b>'+esc(s.name)+'</b><span>'+esc(bits.filter(Boolean).join(' · '))+'</span></a>';
   });
   var link=alAin?'':seeAll(f,used);
   if(link) html+='<a class="inf-all" href="'+esc(link)+'">See all '+n+' in the directory &rarr;</a>';

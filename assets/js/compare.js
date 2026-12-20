@@ -8,7 +8,7 @@
   if(!list.length){ root.innerHTML = '<div class="empty">No schools selected yet. Tick “Compare” on up to four schools in the <a href="index.html#directory">directory</a>.</div>'; return; }
   const row = (label, fn) => `<tr><th>${label}</th>${list.map(s=>`<td>${fn(s)||NP}</td>`).join('')}</tr>`;
   root.innerHTML = `<div class="cmp-wrap"><table class="cmp-table"><tbody>
-    <tr><th>School</th>${list.map(s=>`<td><h3><a href="school.html?id=${encodeURIComponent(s.id)}">${E(s.name)}</a></h3><span class="note">${E([s.area,s.emirate].filter(Boolean).join(', '))}</span><br><button class="chip" data-rm="${s.id}" style="margin-top:8px">Remove</button></td>`).join('')}</tr>
+    <tr><th>School</th>${list.map(s=>`<td><h3><a href="${(/^ar\b/i.test(document.documentElement.lang||'')?'/ar/':'/')}school/${encodeURIComponent(s.id)}.html">${E(s.name)}</a></h3><span class="note">${E([s.area,s.emirate].filter(Boolean).join(', '))}</span><br><button class="chip" data-rm="${s.id}" style="margin-top:8px">Remove</button></td>`).join('')}</tr>
     ${row('Curriculum', s=>E(s.curriculum_raw||s.curricula.join(', ')))}
     ${row('Rating', s=>s.rating&&s.rating.value?ISA.ratingBadge(s)+`<div class="note">${E(s.rating.authority)}${s.rating.year?' · '+E(s.rating.year):''}</div>`:'')}
     ${row('Annual tuition', s=>s.fees?`<b>${ISA.feeText(s).v}</b><div class="note">${E(s.fees.year)}</div>`:'')}

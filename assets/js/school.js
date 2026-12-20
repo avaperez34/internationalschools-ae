@@ -1,14 +1,14 @@
 (async function(){
   const {schools, meta} = await ISA.load();
-  const id = new URLSearchParams(location.search).get('id');
+  const id = (window.__DETAIL_ID__||new URLSearchParams(location.search).get('id')||(location.pathname.match(/\/school\/([^\/]+)\.html$/)||[])[1]);
   const s = schools.find(x=>x.id===id);
   const root = document.getElementById('school');
   const E = ISA.esc, NP = '<span class="np">Not published</span>';
-  if(!s){ root.innerHTML = `<section><div class="container"><div class="empty">School not found. <a href="index.html#directory">Back to the directory</a></div></div></section>`; return; }
+  if(!s){ root.innerHTML = `<section><div class="container"><div class="empty">School not found. <a href="${(/^ar\b/i.test(document.documentElement.lang||'')?'/ar/':'/')}index.html#directory">Back to the directory</a></div></div></section>`; return; }
   document.title = `${s.name} – ${s.emirate} | Fees, curriculum & rating | InternationalSchools.ae`;
   const md = document.querySelector('meta[name=description]');
   if(md) md.setAttribute('content', `${s.name}, ${[s.area,s.emirate].filter(Boolean).join(', ')}: ${s.curricula.join(', ')||'curriculum'}${s.rating&&s.rating.value?', rated '+s.rating.value+' by '+s.rating.authority.split(' ')[0]:''}${s.fees?', annual fees from regulator data':''}.`);
-  const pageUrl='https://internationalschools.ae/school.html?id='+encodeURIComponent(s.id);
+  const pageUrl='https://internationalschools.ae'+(/^ar\b/i.test(document.documentElement.lang||'')?'/ar/':'/')+'school/'+encodeURIComponent(s.id)+'.html';
   const addr={"@type":"PostalAddress","addressRegion":s.emirate,"addressCountry":"AE"};
   if(s.area) addr.addressLocality=s.area;
   const ld={"@context":"https://schema.org","@type":"School","name":s.name,"url":pageUrl,"address":addr};
@@ -19,7 +19,7 @@
     {"@type":"ListItem","position":2,"name":s.emirate,"item":"https://internationalschools.ae/index.html?emirate="+encodeURIComponent(s.emirate)+"#directory"},
     {"@type":"ListItem","position":3,"name":s.name,"item":pageUrl}
   ]};
-  function addLd(obj){ const sc=document.createElement('script'); sc.type='application/ld+json'; sc.textContent=JSON.stringify(obj); document.head.appendChild(sc); }
+  function addLd(obj){ if(document.querySelector('script[data-static-ld]')) return; const sc=document.createElement('script'); sc.type='application/ld+json'; sc.textContent=JSON.stringify(obj); document.head.appendChild(sc); }
   addLd(ld); addLd(crumbs);
 
   const f = s.fees, ft = ISA.feeText(s);
@@ -40,7 +40,7 @@
 
   root.innerHTML = `
   <div class="d-hero"><div class="container">
-    <div class="crumbs"><a href="index.html">Home</a> / <a href="index.html?emirate=${encodeURIComponent(s.emirate)}#directory">${E(s.emirate)}</a> / ${E(s.name)}</div>
+    <div class="crumbs"><a href="${(/^ar\b/i.test(document.documentElement.lang||'')?'/ar/':'/')}index.html">Home</a> / <a href="${(/^ar\b/i.test(document.documentElement.lang||'')?'/ar/':'/')}index.html?emirate=${encodeURIComponent(s.emirate)}#directory">${E(s.emirate)}</a> / ${E(s.name)}</div>
     <div class="eyebrow">${E(s.regulator)} licensed · ${E(s.emirate)}</div>
     <h1>${E(s.name)}</h1>${s.name_ar?`<div class="ar" lang="ar">${E(s.name_ar)}</div>`:''}
     <div class="meta">${s.area?`<span class="pill">📍 ${E(s.area)}</span>`:''}${s.curricula.map(c=>`<span class="pill">${E(c)}</span>`).join('')}${s.rating&&s.rating.value?`<span class="pill">★ ${E(s.rating.value)}</span>`:''}</div>
@@ -66,11 +66,11 @@
     <aside>
       <div class="panel"><h2>Contact</h2><div class="contact">${contact}</div></div>
       ${map?`<div class="panel"><h2>Location</h2>${map}</div>`:''}
-      <div class="panel"><h2>Compare</h2><p class="note" style="margin-top:0">Add this school to a side-by-side comparison of up to four schools.</p><button class="btn btn-dark" id="add-cmp" style="width:100%">Add to compare</button><a class="btn btn-line" id="go-cmp" style="width:100%;margin-top:10px" href="compare.html">Open comparison</a></div>
+      <div class="panel"><h2>Compare</h2><p class="note" style="margin-top:0">Add this school to a side-by-side comparison of up to four schools.</p><button class="btn btn-dark" id="add-cmp" style="width:100%">Add to compare</button><a class="btn btn-line" id="go-cmp" style="width:100%;margin-top:10px" href="${(/^ar\b/i.test(document.documentElement.lang||'')?'/ar/':'/')}compare.html">Open comparison</a></div>
     </aside>
   </div></div>`;
   const btn = document.getElementById('add-cmp');
-  const upd = ()=>{ const l=ISA.compareList(); btn.textContent = l.includes(s.id)?'✓ In comparison':'Add to compare'; document.getElementById('go-cmp').href='compare.html?ids='+l.map(encodeURIComponent).join(','); };
+  const upd = ()=>{ const l=ISA.compareList(); btn.textContent = l.includes(s.id)?'✓ In comparison':'Add to compare'; document.getElementById('go-cmp').href=(/^ar\b/i.test(document.documentElement.lang||'')?'/ar/':'/')+'compare.html?ids='+l.map(encodeURIComponent).join(','); };
   btn.addEventListener('click', ()=>{ let l=ISA.compareList(); if(l.includes(s.id)) l=l.filter(x=>x!==s.id); else { if(l.length>=4){alert('You can compare up to 4 schools.');return;} l.push(s.id);} ISA.setCompare(l); upd(); });
   upd();
 })();
