@@ -8,7 +8,7 @@ const ISA = (() => {
     cache = await r.json();
     return cache;
   }
-  const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&','<':'<','>':'>','"':'"',"'":'&#39;'}[c]));
   const aed = n => (n || n===0) ? 'AED ' + Math.round(n).toLocaleString('en-US') : '';
   function feeLow(s){ const f=s.fees; if(!f) return null; return f.min ?? f.avg ?? f.max ?? null; }
   function feeHigh(s){ const f=s.fees; if(!f) return null; return f.max ?? f.avg ?? f.min ?? null; }
@@ -38,7 +38,7 @@ const ISA = (() => {
 })();
 
 /* Infinitle assistant (loads the in-browser chat widget) */
-(function(){var s=document.createElement('script');s.src='assets/js/infinitle.js';s.defer=true;document.head.appendChild(s);})();
+(function(){var s=document.createElement('script');s.src='/assets/js/infinitle.js';s.defer=true;document.head.appendChild(s);})();
 /* inf-legal-nav */
 (function(){
   function mount(){
