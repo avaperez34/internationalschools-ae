@@ -502,7 +502,7 @@ def transform_home(domain, cfg, rel_path, lang, nav_items):
     if dir_sec:
         compat_map = [
             ("hero-search", '<form id="hero-search"><input type="search"></form>'),
-            ("hero-q", '<input id="hero-q" type="search">'),
+            ("hero-q", '<input id="hero-q" type="search">'), ("q", '<input id="q" type="search">'),
             ("hero-emirate", '<select id="hero-emirate"></select>'),
             ("stat-schools", '<span id="stat-schools"></span>'),
             ("stat-curr", '<span id="stat-curr"></span>'),
