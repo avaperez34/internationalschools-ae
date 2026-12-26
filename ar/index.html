@@ -293,6 +293,91 @@ main .inf-net,main .inf-network{display:none}
   main .grid,main .cards,main .dir-grid,main .results,main .list-grid,main .guides{grid-template-columns:repeat(3,minmax(0,1fr))}
 }
 
+/* Tile & Card Real Photos */
+.tiles>li,.net-tiles>li{min-width:0}
+.tile.has-img{padding:0;overflow:hidden;aspect-ratio:auto;min-height:0;width:100%;min-width:0;justify-content:flex-start}
+.tile.has-img::before{z-index:2}
+.tile-media{display:block;width:100%;aspect-ratio:3/2;overflow:hidden;background:var(--bg-soft);position:relative;flex-shrink:0}
+.tile-media img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .3s ease}
+.tile:hover .tile-media img{transform:scale(1.03)}
+.tile-badge{position:absolute;top:8px;inset-inline-end:8px;background:rgba(16,20,25,.72);color:#fff;font-size:11px;font-weight:650;padding:2px 7px;border-radius:999px;font-variant-numeric:tabular-nums;line-height:1.3}
+.tile-body{display:flex;flex-direction:column;flex:1;min-width:0;padding:10px 12px 13px}
+.tile.has-img h3{margin-top:2px;padding-top:0;font-size:15px;line-height:1.25;overflow-wrap:break-word}
+.tile.has-img.cat h3{font-size:15.5px}
+.tile.has-img .tag{margin-top:0;margin-bottom:6px;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tile.has-img p{margin-top:6px;font-size:13px;line-height:1.4}
+.net-tile.has-img{padding:0;overflow:hidden;gap:0;min-height:0;width:100%;min-width:0}
+.net-tile.has-img::before{z-index:2}
+.net-tile .net-media{display:block;width:100%;aspect-ratio:16/9;overflow:hidden;background:var(--bg-soft);flex-shrink:0}
+.net-tile .net-media img{width:100%;height:100%;object-fit:cover;display:block}
+.net-tile.hub .net-media img{opacity:.78}
+.net-tile .net-body{display:flex;flex-direction:column;gap:4px;min-width:0;padding:10px 12px 12px}
+.card-media{display:block;width:100%;aspect-ratio:3/2;overflow:hidden;background:var(--bg-soft);border-radius:12px;margin-bottom:12px}
+.card-media img{width:100%;height:100%;object-fit:cover;display:block}
+@media(min-width:720px){
+  .tile-body{padding:14px 16px 16px}
+  .tile.has-img h3{font-size:16.5px}
+}
+
+
+.nl-sec{padding:40px 0;background:var(--accent-soft,#F4F7FA);border-top:1px solid var(--line,#E6E8EC);border-bottom:1px solid var(--line,#E6E8EC)}
+.nl-box{background:#fff;border:1px solid var(--line,#E6E8EC);border-top:3px solid var(--accent);border-radius:14px;padding:24px 26px;display:grid;grid-template-columns:1.1fr 1fr;gap:22px;align-items:center}
+.nl-box h2{margin:4px 0 8px;font-size:clamp(20px,2.6vw,26px);line-height:1.25}
+.nl-box p{margin:0;color:var(--muted,#525A66);font-size:14.5px;line-height:1.55}
+.nl-form{display:flex;flex-direction:column;gap:9px}
+.nl-row{display:flex;gap:8px}
+.nl-row input[type=email]{flex:1;min-width:0;padding:10px 14px;border:1px solid #CBD2DC;border-radius:999px;font:inherit;font-size:14.5px;background:#fff;color:#111827}
+.nl-row button{padding:10px 20px;border:0;border-radius:999px;background:var(--accent);color:#fff;font:inherit;font-weight:700;font-size:14px;cursor:pointer;white-space:nowrap}
+.nl-row button:hover{filter:brightness(1.07)}
+.nl-consent{display:flex;align-items:flex-start;gap:8px;font-size:12.5px;color:var(--muted,#525A66);line-height:1.45}
+.nl-consent input{margin-top:3px;flex:none}
+.nl-status{font-size:13px;min-height:18px;color:var(--accent-ink,var(--accent));font-weight:600}
+.nl-honey{position:absolute;left:-9999px;opacity:0;pointer-events:none;height:0;overflow:hidden}
+.f-nl{margin:18px 0;padding:16px 18px;border:1px solid var(--line,#E6E8EC);border-radius:12px;background:#FAFBFC;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px}
+.f-nl-copy{font-size:13.5px;color:var(--muted,#525A66);max-width:420px}
+.f-nl-copy strong{color:var(--ink,#111827);display:block;font-size:14.5px;margin-bottom:2px}
+.f-nl form{display:flex;flex-wrap:wrap;align-items:center;gap:8px;flex:1;justify-content:flex-end}
+.f-nl input[type=email]{padding:8px 13px;border:1px solid #CBD2DC;border-radius:999px;font:inherit;font-size:13.5px;min-width:210px;background:#fff;color:#111827}
+.f-nl button{padding:8px 16px;border:0;border-radius:999px;background:var(--accent);color:#fff;font:inherit;font-weight:700;font-size:13px;cursor:pointer}
+.f-nl .nl-consent{flex-basis:100%;font-size:11.5px;justify-content:flex-end}
+.f-nl .nl-status{flex-basis:100%;text-align:end;font-size:12px}
+.data-callout{margin:18px 0 0;padding:16px 20px;background:#fff;border:1px solid var(--line,#E6E8EC);border-inline-start:4px solid var(--accent);border-radius:12px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px}
+.data-callout strong{display:block;font-size:15.5px;color:var(--ink,#111827);margin-bottom:2px}
+.data-callout span{font-size:13.5px;color:var(--muted,#525A66)}
+.data-callout a{display:inline-flex;align-items:center;padding:9px 18px;border-radius:999px;background:var(--accent);color:#fff;text-decoration:none;font-weight:700;font-size:13.5px;white-space:nowrap}
+.data-callout a:hover{filter:brightness(1.07)}
+.data-hero{padding:34px 0 24px;background:var(--accent-soft,#F4F7FA);border-bottom:1px solid var(--line,#E6E8EC)}
+.data-hero h1{margin:8px 0 10px;font-size:clamp(26px,3.8vw,40px);line-height:1.18}
+.data-hero .lead{max-width:760px;color:var(--muted,#4B5563);margin:0 0 14px;font-size:16px;line-height:1.55}
+.data-meta{display:flex;flex-wrap:wrap;gap:10px;font-size:13px;color:var(--muted,#4B5563)}
+.data-meta span{background:#fff;border:1px solid var(--line,#E6E8EC);border-radius:999px;padding:4px 12px}
+.data-kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:22px 0}
+.data-kpi{background:#fff;border:1px solid var(--line,#E6E8EC);border-top:3px solid var(--accent);border-radius:12px;padding:14px 16px}
+.data-kpi b{display:block;font-size:clamp(20px,2.4vw,28px);color:var(--ink,#111827)}
+.data-kpi span{font-size:12.5px;color:var(--muted,#525A66)}
+.data-tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin:16px 0 12px}
+.data-tools input[type=search]{padding:9px 14px;border:1px solid #CBD2DC;border-radius:999px;font:inherit;font-size:14px;min-width:240px;max-width:100%}
+.data-count{font-size:13px;color:var(--muted,#525A66)}
+.data-table-wrap{overflow-x:auto;border:1px solid var(--line,#E6E8EC);border-radius:12px;background:#fff}
+.data-table{width:100%;border-collapse:collapse;font-size:14px;text-align:start}
+.data-table th,.data-table td{padding:11px 13px;border-bottom:1px solid var(--line,#E6E8EC);vertical-align:top}
+.data-table thead th{background:#F8FAFC;font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:var(--ink,#111827);white-space:nowrap;user-select:none}
+.data-table thead th[data-sort]{cursor:pointer}
+.data-table thead th[data-sort]:hover{color:var(--accent)}
+.data-table thead th[aria-sort="ascending"]::after{content:" ▲";color:var(--accent)}
+.data-table thead th[aria-sort="descending"]::after{content:" ▼";color:var(--accent)}
+.data-table tbody tr:hover{background:#FAFBFC}
+.data-table tbody tr:last-child td{border-bottom:0}
+.data-table a{color:var(--accent-ink,var(--accent));font-weight:600;text-decoration:none}
+.data-table a:hover{text-decoration:underline}
+.data-grid2{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:28px 0}
+.data-card{background:#fff;border:1px solid var(--line,#E6E8EC);border-radius:12px;padding:20px 22px}
+.data-card h2{margin:0 0 10px;font-size:18px}
+.data-card p,.data-card li{font-size:14px;color:var(--muted,#4B5563);line-height:1.6}
+.data-card ul{margin:0;padding-inline-start:18px}
+.data-card a{color:var(--accent-ink,var(--accent))}
+@media(max-width:820px){.nl-box,.data-grid2{grid-template-columns:1fr}.data-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.nl-row{flex-direction:column}.f-nl form{justify-content:flex-start}.f-nl .nl-consent,.f-nl .nl-status{justify-content:flex-start;text-align:start}}
+
 :root{--accent:#1F4E8C;--accent-ink:#163A6B;--accent-soft:#E8EFF8}</style>
 </head>
 <body>
@@ -300,9 +385,9 @@ main .inf-net,main .inf-network{display:none}
 <header class="site-header">
 <div class="wrap hd">
 <a class="brand" href="index.html" aria-label="internationalschools.ae"><picture><source type="image/webp" srcset="https://infinitle.com/assets/img/infinitle-badger-1x.webp 1x, https://infinitle.com/assets/img/infinitle-badger-2x.webp 2x"><img class="brand-logo" src="https://infinitle.com/assets/img/infinitle-badger-1x.png" srcset="https://infinitle.com/assets/img/infinitle-badger-1x.png 1x, https://infinitle.com/assets/img/infinitle-badger-2x.png 2x" alt="" width="85" height="36" decoding="async"></picture><span class="brand-name">InternationalSchools<span>.ae</span></span></a>
-<nav class="nav" aria-label="Main"><a href="index.html#directory">الدليل</a><a href="index.html#emirates">الإمارات</a><a href="compare.html">مقارنة</a><a href="about.html">عن البيانات</a></nav>
+<nav class="nav" aria-label="Main"><a href="index.html#directory">الدليل</a><a href="index.html#emirates">الإمارات</a><a href="compare.html">مقارنة</a><a href="about.html">عن البيانات</a><a href="data.html">البيانات</a></nav>
 <a class="lang" href="/" hreflang="en" lang="en">English</a>
-<details class="menu"><summary aria-label="القائمة"><span></span></summary><nav class="menu-panel" aria-label="القائمة"><a href="index.html#directory">الدليل</a><a href="index.html#emirates">الإمارات</a><a href="compare.html">مقارنة</a><a href="about.html">عن البيانات</a></nav></details>
+<details class="menu"><summary aria-label="القائمة"><span></span></summary><nav class="menu-panel" aria-label="القائمة"><a href="index.html#directory">الدليل</a><a href="index.html#emirates">الإمارات</a><a href="compare.html">مقارنة</a><a href="about.html">عن البيانات</a><a href="data.html">البيانات</a></nav></details>
 </div>
 </header>
 <main id="main">
@@ -313,18 +398,22 @@ main .inf-net,main .inf-network{display:none}
 <p class="lead">كل مدرسة معتمدة للمناهج الدولية في جميع أنحاء الإمارات السبع، مع الرسوم الرسمية، تصنيفات التفتيش والمناهج في مكان واحد.</p>
 <form class="search" id="site-search" role="search"><input type="search" placeholder="ابحث في أقسام وأدلة هذا الموقع…" aria-label="ابحث في أقسام وأدلة هذا الموقع…"><button type="submit">بحث</button></form>
 <div class='chips'><a class="chip c1" href="index.html#directory"><i></i>الدليل</a><a class="chip c2" href="index.html#emirates"><i></i>الإمارات</a><a class="chip c3" href="compare.html"><i></i>مقارنة</a><a class="chip c4" href="../index.html"><i></i>EN</a><a class="chip c1" href="index.html?emirate=Dubai#directory"><i></i>دبي</a><a class="chip c2" href="index.html?emirate=Abu%20Dhabi#directory"><i></i>أبوظبي</a></div>
+<div class="data-callout">
+<div><strong>مؤشر البيانات الأصلية والمصادر الموثّقة</strong><span>استكشف جدول البيانات التفاعلي القابل للفرز والمنهجية والمصادر الرسمية على internationalschools.ae.</span></div>
+<a href="data.html">تصفح البيانات</a>
+</div>
 </div>
 </section>
 <section class="section" id="categories">
 <div class="wrap">
 <div class="sec-head"><div><p class="eyebrow">استكشف</p><h2>الأقسام والتصنيفات الرئيسية</h2></div><p>تصفّح الأقسام الموثّقة والأدلة المنظّمة.</p></div>
-<ul class="tiles"><li><a class="tile cat c1" href="index.html#directory" data-search="الدليل "><span class="tile-top"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg></span><span class="num">01</span></span><h3>الدليل</h3></a></li><li><a class="tile cat c2" href="index.html#emirates" data-search="الإمارات "><span class="tile-top"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg></span><span class="num">02</span></span><h3>الإمارات</h3></a></li><li><a class="tile cat c3" href="compare.html" data-search="مقارنة "><span class="tile-top"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5M2 12l10 5 10-5"/></svg></span><span class="num">03</span></span><h3>مقارنة</h3></a></li><li><a class="tile cat c4" href="../index.html" data-search="en "><span class="tile-top"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7z"/><path d="M9 12l2 2 4-4"/></svg></span><span class="num">04</span></span><h3>EN</h3></a></li><li><a class="tile cat c1" href="index.html?emirate=Dubai#directory" data-search="دبي "><span class="tile-top"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg></span><span class="num">05</span></span><h3>دبي</h3></a></li><li><a class="tile cat c2" href="index.html?emirate=Abu%20Dhabi#directory" data-search="أبوظبي "><span class="tile-top"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></span><span class="num">06</span></span><h3>أبوظبي</h3></a></li><li><a class="tile cat c3" href="index.html?emirate=Sharjah#directory" data-search="الشارقة "><span class="tile-top"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg></span><span class="num">07</span></span><h3>الشارقة</h3></a></li><li><a class="tile cat c4" href="index.html?emirate=Ras%20Al%20Khaimah#directory" data-search="رأس الخيمة "><span class="tile-top"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg></span><span class="num">08</span></span><h3>رأس الخيمة</h3></a></li></ul>
+<ul class="tiles"><li><a class="tile cat has-img c1" href="index.html#directory" data-search="الدليل "><span class="tile-media"><img src="https://infinitle.com/assets/tiles/edu-campus.webp" alt="الدليل — internationalschools.ae" width="600" height="400" loading="lazy" decoding="async"><span class="tile-badge">01</span></span><span class="tile-body"><h3>الدليل</h3></span></a></li><li><a class="tile cat has-img c2" href="index.html#emirates" data-search="الإمارات "><span class="tile-media"><img src="https://infinitle.com/assets/tiles/edu-u08.webp" alt="الإمارات — internationalschools.ae" width="600" height="400" loading="lazy" decoding="async"><span class="tile-badge">02</span></span><span class="tile-body"><h3>الإمارات</h3></span></a></li><li><a class="tile cat has-img c3" href="compare.html" data-search="مقارنة "><span class="tile-media"><img src="https://infinitle.com/assets/tiles/edu-u02.webp" alt="مقارنة — internationalschools.ae" width="600" height="400" loading="lazy" decoding="async"><span class="tile-badge">03</span></span><span class="tile-body"><h3>مقارنة</h3></span></a></li><li><a class="tile cat has-img c4" href="../index.html" data-search="en "><span class="tile-media"><img src="https://infinitle.com/assets/tiles/edu-classroom.webp" alt="EN — internationalschools.ae" width="600" height="400" loading="lazy" decoding="async"><span class="tile-badge">04</span></span><span class="tile-body"><h3>EN</h3></span></a></li><li><a class="tile cat has-img c1" href="index.html?emirate=Dubai#directory" data-search="دبي "><span class="tile-media"><img src="https://infinitle.com/assets/tiles/edu-u01.webp" alt="دبي — internationalschools.ae" width="600" height="400" loading="lazy" decoding="async"><span class="tile-badge">05</span></span><span class="tile-body"><h3>دبي</h3></span></a></li><li><a class="tile cat has-img c2" href="index.html?emirate=Abu%20Dhabi#directory" data-search="أبوظبي "><span class="tile-media"><img src="https://infinitle.com/assets/tiles/edu-u03.webp" alt="أبوظبي — internationalschools.ae" width="600" height="400" loading="lazy" decoding="async"><span class="tile-badge">06</span></span><span class="tile-body"><h3>أبوظبي</h3></span></a></li><li><a class="tile cat has-img c3" href="index.html?emirate=Sharjah#directory" data-search="الشارقة "><span class="tile-media"><img src="https://infinitle.com/assets/tiles/edu-u04.webp" alt="الشارقة — internationalschools.ae" width="600" height="400" loading="lazy" decoding="async"><span class="tile-badge">07</span></span><span class="tile-body"><h3>الشارقة</h3></span></a></li><li><a class="tile cat has-img c4" href="index.html?emirate=Ras%20Al%20Khaimah#directory" data-search="رأس الخيمة "><span class="tile-media"><img src="https://infinitle.com/assets/tiles/edu-u06.webp" alt="رأس الخيمة — internationalschools.ae" width="600" height="400" loading="lazy" decoding="async"><span class="tile-badge">08</span></span><span class="tile-body"><h3>رأس الخيمة</h3></span></a></li></ul>
 </div>
 </section>
 <section class="section soft" id="featured">
 <div class="wrap">
 <div class="sec-head"><div><p class="eyebrow">مختارات</p><h2>أبرز الأدلة والصفحات</h2></div><p>وصول مباشر إلى أهم الصفحات والموضوعات الموثّقة.</p></div>
-<ul class="tiles guides"><li><a class="tile c1" href="index.html?emirate=Ajman,Umm%20Al%20Quwain,Fujairah#directory" data-search="عجمان وأم القيوين والفجيرة  "><span class="tile-top"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5M2 12l10 5 10-5"/></svg></span><span class="num">01</span></span><h3>عجمان وأم القيوين والفجيرة</h3></a></li><li><a class="tile c2" href="index.html?curriculum=British#directory" data-search="المدارس البريطانية  "><span class="tile-top"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7z"/><path d="M9 12l2 2 4-4"/></svg></span><span class="num">02</span></span><h3>المدارس البريطانية</h3></a></li><li><a class="tile c3" href="index.html?curriculum=American#directory" data-search="المدارس الأمريكية  "><span class="tile-top"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg></span><span class="num">03</span></span><h3>المدارس الأمريكية</h3></a></li><li><a class="tile c4" href="index.html?curriculum=IB#directory" data-search="مدارس البكالوريا الدولية  "><span class="tile-top"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></span><span class="num">04</span></span><h3>مدارس البكالوريا الدولية</h3></a></li><li><a class="tile c1" href="index.html?curriculum=Indian#directory" data-search="المدارس الهندية  "><span class="tile-top"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg></span><span class="num">05</span></span><h3>المدارس الهندية</h3></a></li><li><a class="tile c2" href="index.html?curriculum=French#directory" data-search="المدارس الفرنسية  "><span class="tile-top"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg></span><span class="num">06</span></span><h3>المدارس الفرنسية</h3></a></li></ul>
+<ul class="tiles guides"><li><a class="tile has-img c1" href="index.html?emirate=Ajman,Umm%20Al%20Quwain,Fujairah#directory" data-search="عجمان وأم القيوين والفجيرة  "><span class="tile-media"><img src="https://infinitle.com/assets/tiles/edu-u07.webp" alt="عجمان وأم القيوين والفجيرة — internationalschools.ae" width="600" height="400" loading="lazy" decoding="async"><span class="tile-badge">01</span></span><span class="tile-body"><h3>عجمان وأم القيوين والفجيرة</h3></span></a></li><li><a class="tile has-img c2" href="index.html?curriculum=British#directory" data-search="المدارس البريطانية  "><span class="tile-media"><img src="https://infinitle.com/assets/tiles/edu-sports.webp" alt="المدارس البريطانية — internationalschools.ae" width="600" height="400" loading="lazy" decoding="async"><span class="tile-badge">02</span></span><span class="tile-body"><h3>المدارس البريطانية</h3></span></a></li><li><a class="tile has-img c3" href="index.html?curriculum=American#directory" data-search="المدارس الأمريكية  "><span class="tile-media"><img src="https://infinitle.com/assets/tiles/edu-u05.webp" alt="المدارس الأمريكية — internationalschools.ae" width="600" height="400" loading="lazy" decoding="async"><span class="tile-badge">03</span></span><span class="tile-body"><h3>المدارس الأمريكية</h3></span></a></li><li><a class="tile has-img c4" href="index.html?curriculum=IB#directory" data-search="مدارس البكالوريا الدولية  "><span class="tile-media"><img src="https://infinitle.com/assets/tiles/edu-u09.webp" alt="مدارس البكالوريا الدولية — internationalschools.ae" width="600" height="400" loading="lazy" decoding="async"><span class="tile-badge">04</span></span><span class="tile-body"><h3>مدارس البكالوريا الدولية</h3></span></a></li><li><a class="tile has-img c1" href="index.html?curriculum=Indian#directory" data-search="المدارس الهندية  "><span class="tile-media"><img src="https://infinitle.com/assets/tiles/edu-u10.webp" alt="المدارس الهندية — internationalschools.ae" width="600" height="400" loading="lazy" decoding="async"><span class="tile-badge">05</span></span><span class="tile-body"><h3>المدارس الهندية</h3></span></a></li><li><a class="tile has-img c2" href="index.html?curriculum=French#directory" data-search="المدارس الفرنسية  "><span class="tile-media"><img src="https://infinitle.com/assets/tiles/edu-u11.webp" alt="المدارس الفرنسية — internationalschools.ae" width="600" height="400" loading="lazy" decoding="async"><span class="tile-badge">06</span></span><span class="tile-body"><h3>المدارس الفرنسية</h3></span></a></li></ul>
 </div>
 </section>
 <section id="directory" style="padding-top:40px"><div class="container">
@@ -349,14 +438,32 @@ main .inf-net,main .inf-network{display:none}
 <div class="wrap">
 <div class="about">
 <div><p class="eyebrow">عن هذا الموقع</p><h2>مستقل وموثّق المصادر ضمن شبكة Infinitle</h2><p>دليل مستقل للمدارس الدولية في الإمارات مع التقييمات الرسمية والمناهج ونطاقات الرسوم.</p><p style="margin-top:14px"><a class="more" href="#network">عن الموقع والمصادر</a></p></div>
-<ul class="pillars"><li><span class="ico c1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7z"/><path d="M9 12l2 2 4-4"/></svg></span><div><b>مصادر موثّقة</b><span>مبني على البوابات الرسمية والسجلات والمصادر الأولية المباشرة.</span></div></li><li><span class="ico c2"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><div><b>استقلالية تحريرية</b><span>غير رسمي وغير تابع لأي جهة حكومية ودون تصنيفات مدفوعة.</span></div></li><li><span class="ico c3"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></span><div><b>شبكة متكاملة</b><span>جزء من شبكة Infinitle المكوّنة من 16 موقعاً، قابلة للبحث عبر Infinitle Agent.</span></div></li></ul>
+<ul class="pillars"><li><span class="ico c1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7z"/><path d="M9 12l2 2 4-4"/></svg></span><div><b>مصادر موثّقة</b><span>مبني على البوابات الرسمية والسجلات والمصادر الأولية المباشرة.</span></div></li><li><span class="ico c2"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><div><b>استقلالية تحريرية</b><span>غير رسمي وغير تابع لأي جهة حكومية ودون تصنيفات مدفوعة.</span></div></li><li><span class="ico c3"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></span><div><b>شبكة متكاملة</b><span>جزء من شبكة Infinitle المكوّنة من 17 موقعاً، قابلة للبحث عبر Infinitle Agent.</span></div></li></ul>
+</div>
+</div>
+</section>
+<section class="nl-sec" id="newsletter">
+<div class="wrap">
+<div class="nl-box">
+<div><p class="eyebrow">النشرة البريدية الموحّدة</p><h2>اشترك في ملخص شبكة Infinitle</h2><p>تحديثات أسبوعية موثّقة من internationalschools.ae وبقية مواقع شبكة Infinitle الـ 17: بيانات جديدة، أدلة محدّثة، وأبرز التحولات في الإمارات.</p></div>
+<form class="nl-form" method="POST" action="https://api.web3forms.com/submit" data-inf-nl="1">
+<input type="hidden" name="access_key" value="cd554eef-a021-4449-85c1-b8b4f5ebd660">
+<input type="hidden" name="subject" value="Newsletter signup – internationalschools.ae">
+<input type="hidden" name="from_name" value="Infinitle Newsletter">
+<input type="hidden" name="source_site" value="internationalschools.ae">
+<input type="hidden" name="language" value="ar">
+<div class="nl-honey" aria-hidden="true"><label>Website <input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off"></label></div>
+<div class="nl-row"><input type="email" name="email" required autocomplete="email" placeholder="أدخل بريدك الإلكتروني" aria-label="أدخل بريدك الإلكتروني"><button type="submit">اشترك</button></div>
+<label class="nl-consent"><input type="checkbox" name="consent" value="yes" required><span>أوافق على استلام النشرة البريدية لشبكة Infinitle ويمكنني إلغاء الاشتراك في أي وقت.</span></label>
+<div class="nl-status" role="status" aria-live="polite"></div>
+</form>
 </div>
 </div>
 </section>
 <section class="section soft" id="network">
 <div class="wrap">
 <div class="sec-head"><div><p class="eyebrow">شبكة Infinitle</p><h2>استكشف شبكة Infinitle</h2></div><p>أدلة مستقلة في الإمارات والخليج، يمكن البحث فيها جميعاً عبر Infinitle Agent.</p></div>
-<ul class="net-tiles"><li><a class="net-tile c1 hub" href="https://infinitle.com/"><b dir="ltr">infinitle<wbr>.com</b><small>مركز الشبكة</small></a></li><li><a class="net-tile c2" href="https://gulfproperty.ae/ar/"><b dir="ltr">gulfproperty<wbr>.ae</b><small>العقارات والمجمعات</small></a></li><li><a class="net-tile c3" href="https://finedining.ae/ar/"><b dir="ltr">finedining<wbr>.ae</b><small>المطاعم الفاخرة</small></a></li><li><a class="net-tile c4" href="https://uaefz.ae/ar/"><b dir="ltr">uaefz<wbr>.ae</b><small>المناطق الحرة</small></a></li><li><a class="net-tile c1" href="https://antiaging.ae/ar/"><b dir="ltr">antiaging<wbr>.ae</b><small>عيادات التجميل وطول العمر</small></a></li><li><a class="net-tile c2" href="https://surgeons.ae/ar/"><b dir="ltr">surgeons<wbr>.ae</b><small>المستشفيات والتأمين الصحي</small></a></li><li><a class="net-tile c3" href="https://oldmoney.ae/ar/"><b dir="ltr">oldmoney<wbr>.ae</b><small>أناقة الفخامة الهادئة</small></a></li><li><a class="net-tile c4" href="https://elites.ae/ar/"><b dir="ltr">elites<wbr>.ae</b><small>الخدمات الخاصة والفاخرة</small></a></li><li><a class="net-tile c1" href="https://dubaimesh.com/ar/"><b dir="ltr">dubaimesh<wbr>.com</b><small>أحياء دبي</small></a></li><li><a class="net-tile c2" href="https://dubaiboutiques.com/ar/"><b dir="ltr">dubaiboutiques<wbr>.com</b><small>بوتيكات دبي</small></a></li><li><a class="net-tile c3" href="https://dubaiguidelines.com/ar/"><b dir="ltr">dubaiguidelines<wbr>.com</b><small>قواعد دبي وآدابها</small></a></li><li><a class="net-tile c4" href="https://robos.ae/ar/"><b dir="ltr">robos<wbr>.ae</b><small>الروبوتات في الإمارات</small></a></li><li><a class="net-tile c1" href="https://embodied.ae/ar/"><b dir="ltr">embodied<wbr>.ae</b><small>الذكاء الاصطناعي المجسّد</small></a></li><li><a class="net-tile c2" href="https://synth.ae/ar/"><b dir="ltr">synth<wbr>.ae</b><small>الألماس المزروع مخبرياً</small></a></li><li><a class="net-tile c3" href="https://ai1.ae/ar/"><b dir="ltr">ai1<wbr>.ae</b><small>مؤشر الذكاء الاصطناعي</small></a></li><li><a class="net-tile c4" href="https://arabcamelracing.com/ar/"><b dir="ltr">arabcamelracing<wbr>.com</b><small>سباقات الهجن</small></a></li></ul>
+<ul class="net-tiles"><li><a class="net-tile has-img c1 hub" href="https://infinitle.com/"><span class="net-media"><img src="https://infinitle.com/assets/tiles/dxb-u03.webp" alt="infinitle.com — مركز الشبكة" width="600" height="400" loading="lazy" decoding="async"></span><span class="net-body"><b dir="ltr">infinitle<wbr>.com</b><small>مركز الشبكة</small></span></a></li><li><a class="net-tile has-img c2" href="https://dubaiite.com/ar/"><span class="net-media"><img src="https://infinitle.com/assets/tiles/dubaiite-motf.webp" alt="dubaiite.com — تراث الإمارات وهويتها ومستقبلها (الموقع الرائد)" width="600" height="400" loading="lazy" decoding="async"></span><span class="net-body"><b dir="ltr">dubaiite<wbr>.com</b><small>تراث الإمارات وهويتها ومستقبلها (الموقع الرائد)</small></span></a></li><li><a class="net-tile has-img c3" href="https://gulfproperty.ae/ar/"><span class="net-media"><img src="https://infinitle.com/assets/tiles/prop-u01.webp" alt="gulfproperty.ae — العقارات والمجمعات" width="600" height="400" loading="lazy" decoding="async"></span><span class="net-body"><b dir="ltr">gulfproperty<wbr>.ae</b><small>العقارات والمجمعات</small></span></a></li><li><a class="net-tile has-img c4" href="https://finedining.ae/ar/"><span class="net-media"><img src="https://infinitle.com/assets/tiles/dine-u08.webp" alt="finedining.ae — المطاعم الفاخرة" width="600" height="400" loading="lazy" decoding="async"></span><span class="net-body"><b dir="ltr">finedining<wbr>.ae</b><small>المطاعم الفاخرة</small></span></a></li><li><a class="net-tile has-img c1" href="https://uaefz.ae/ar/"><span class="net-media"><img src="https://infinitle.com/assets/tiles/fz-difc.webp" alt="uaefz.ae — المناطق الحرة" width="600" height="400" loading="lazy" decoding="async"></span><span class="net-body"><b dir="ltr">uaefz<wbr>.ae</b><small>المناطق الحرة</small></span></a></li><li><a class="net-tile has-img c2" href="https://antiaging.ae/ar/"><span class="net-media"><img src="https://infinitle.com/assets/tiles/med-u04.webp" alt="antiaging.ae — عيادات التجميل وطول العمر" width="600" height="400" loading="lazy" decoding="async"></span><span class="net-body"><b dir="ltr">antiaging<wbr>.ae</b><small>عيادات التجميل وطول العمر</small></span></a></li><li><a class="net-tile has-img c3" href="https://surgeons.ae/ar/"><span class="net-media"><img src="https://infinitle.com/assets/tiles/med-u06.webp" alt="surgeons.ae — المستشفيات والتأمين الصحي" width="600" height="400" loading="lazy" decoding="async"></span><span class="net-body"><b dir="ltr">surgeons<wbr>.ae</b><small>المستشفيات والتأمين الصحي</small></span></a></li><li><a class="net-tile has-img c4" href="https://oldmoney.ae/ar/"><span class="net-media"><img src="https://infinitle.com/assets/tiles/lux-u18.webp" alt="oldmoney.ae — أناقة الفخامة الهادئة" width="600" height="400" loading="lazy" decoding="async"></span><span class="net-body"><b dir="ltr">oldmoney<wbr>.ae</b><small>أناقة الفخامة الهادئة</small></span></a></li><li><a class="net-tile has-img c1" href="https://elites.ae/ar/"><span class="net-media"><img src="https://infinitle.com/assets/tiles/lux-u01.webp" alt="elites.ae — الخدمات الخاصة والفاخرة" width="600" height="400" loading="lazy" decoding="async"></span><span class="net-body"><b dir="ltr">elites<wbr>.ae</b><small>الخدمات الخاصة والفاخرة</small></span></a></li><li><a class="net-tile has-img c2" href="https://dubaimesh.com/ar/"><span class="net-media"><img src="https://infinitle.com/assets/tiles/dxb-u02.webp" alt="dubaimesh.com — أحياء دبي" width="600" height="400" loading="lazy" decoding="async"></span><span class="net-body"><b dir="ltr">dubaimesh<wbr>.com</b><small>أحياء دبي</small></span></a></li><li><a class="net-tile has-img c3" href="https://dubaiboutiques.com/ar/"><span class="net-media"><img src="https://infinitle.com/assets/tiles/btq-u07.webp" alt="dubaiboutiques.com — بوتيكات دبي" width="600" height="400" loading="lazy" decoding="async"></span><span class="net-body"><b dir="ltr">dubaiboutiques<wbr>.com</b><small>بوتيكات دبي</small></span></a></li><li><a class="net-tile has-img c4" href="https://dubaiguidelines.com/ar/"><span class="net-media"><img src="https://infinitle.com/assets/tiles/dxb-u01.webp" alt="dubaiguidelines.com — قواعد دبي وآدابها" width="600" height="400" loading="lazy" decoding="async"></span><span class="net-body"><b dir="ltr">dubaiguidelines<wbr>.com</b><small>قواعد دبي وآدابها</small></span></a></li><li><a class="net-tile has-img c1" href="https://robos.ae/ar/"><span class="net-media"><img src="https://infinitle.com/assets/tiles/tech-robot-arm.webp" alt="robos.ae — الروبوتات في الإمارات" width="600" height="400" loading="lazy" decoding="async"></span><span class="net-body"><b dir="ltr">robos<wbr>.ae</b><small>الروبوتات في الإمارات</small></span></a></li><li><a class="net-tile has-img c2" href="https://embodied.ae/ar/"><span class="net-media"><img src="https://infinitle.com/assets/tiles/tech-u01.webp" alt="embodied.ae — الذكاء الاصطناعي المجسّد" width="600" height="400" loading="lazy" decoding="async"></span><span class="net-body"><b dir="ltr">embodied<wbr>.ae</b><small>الذكاء الاصطناعي المجسّد</small></span></a></li><li><a class="net-tile has-img c3" href="https://synth.ae/ar/"><span class="net-media"><img src="https://infinitle.com/assets/tiles/dia-u02.webp" alt="synth.ae — الألماس المزروع مخبرياً" width="600" height="400" loading="lazy" decoding="async"></span><span class="net-body"><b dir="ltr">synth<wbr>.ae</b><small>الألماس المزروع مخبرياً</small></span></a></li><li><a class="net-tile has-img c4" href="https://ai1.ae/ar/"><span class="net-media"><img src="https://infinitle.com/assets/tiles/tech-datacenter.webp" alt="ai1.ae — مؤشر الذكاء الاصطناعي" width="600" height="400" loading="lazy" decoding="async"></span><span class="net-body"><b dir="ltr">ai1<wbr>.ae</b><small>مؤشر الذكاء الاصطناعي</small></span></a></li><li><a class="net-tile has-img c1" href="https://arabcamelracing.com/ar/"><span class="net-media"><img src="https://infinitle.com/assets/tiles/cam-racing.webp" alt="arabcamelracing.com — سباقات الهجن" width="600" height="400" loading="lazy" decoding="async"></span><span class="net-body"><b dir="ltr">arabcamelracing<wbr>.com</b><small>سباقات الهجن</small></span></a></li></ul>
 </div>
 </section>
 </main>
@@ -364,16 +471,92 @@ main .inf-net,main .inf-network{display:none}
 <div class="wrap">
 <div class="f-top">
 <div class="f-about"><div class="f-brand"><picture><source type="image/webp" srcset="https://infinitle.com/assets/img/infinitle-badger-1x.webp 1x, https://infinitle.com/assets/img/infinitle-badger-2x.webp 2x"><img class="brand-logo" src="https://infinitle.com/assets/img/infinitle-badger-1x.png" srcset="https://infinitle.com/assets/img/infinitle-badger-1x.png 1x, https://infinitle.com/assets/img/infinitle-badger-2x.png 2x" alt="" width="85" height="36" decoding="async"></picture><span class="brand-name">InternationalSchools<span>.ae</span></span></div><p>دليل مستقل للمدارس الدولية في الإمارات مع التقييمات الرسمية والمناهج ونطاقات الرسوم.</p></div>
-<nav class="f-links" aria-label="Footer"></nav>
+<nav class="f-links" aria-label="Footer"><a href="https://infinitle.com/ar/advertise.html">أعلن معنا</a><a href="https://infinitle.com/photo-credits.html">مصادر الصور</a></nav>
+</div>
+<div class="f-nl">
+<div class="f-nl-copy"><strong>النشرة البريدية لشبكة Infinitle</strong><span>بيانات وأدلة جديدة من 17 موقعاً إماراتياً في رسالة واحدة.</span></div>
+<form method="POST" action="https://api.web3forms.com/submit" data-inf-nl="1">
+<input type="hidden" name="access_key" value="cd554eef-a021-4449-85c1-b8b4f5ebd660">
+<input type="hidden" name="subject" value="Newsletter signup – internationalschools.ae">
+<input type="hidden" name="from_name" value="Infinitle Newsletter">
+<input type="hidden" name="source_site" value="internationalschools.ae">
+<input type="hidden" name="language" value="ar">
+<div class="nl-honey" aria-hidden="true"><label>Website <input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off"></label></div>
+<input type="email" name="email" required autocomplete="email" placeholder="بريدك الإلكتروني" aria-label="بريدك الإلكتروني">
+<button type="submit">اشترك</button>
+<label class="nl-consent"><input type="checkbox" name="consent" value="yes" required><span>أوافق على استلام النشرة ويمكنني إلغاء الاشتراك دائماً.</span></label>
+<div class="nl-status" role="status" aria-live="polite"></div>
+</form>
 </div>
 <nav class="f-net" aria-label="Infinitle network">
 <div class="f-net-h"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 60 48" aria-hidden="true"><defs><linearGradient id="iawF" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#38E1FF"/><stop offset=".55" stop-color="#7FA8FF"/><stop offset="1" stop-color="#E8C26A"/></linearGradient></defs><path d="M56 24C56 33 46 33 45 33C38 33 30 24 30 24C30 24 22 15 15 15C14 15 4 15 4 24C4 33 14 33 15 33C22 33 30 24 30 24C30 24 38 15 45 15C46 15 56 15 56 24Z" fill="none" stroke="url(#iawF)" stroke-width="3.6" stroke-linejoin="round"/><rect x="27.4" y="21.4" width="5.2" height="5.2" rx="0.94" transform="rotate(45 30 24)" fill="#7FA8FF"/><rect x="53.79" y="21.79" width="4.42" height="4.42" rx="0.8" transform="rotate(45 56 24)" fill="#38E1FF"/><rect x="1.79" y="21.79" width="4.42" height="4.42" rx="0.8" transform="rotate(45 4 24)" fill="#E8C26A"/></svg><span>جزء من شبكة Infinitle</span></div>
-<ul><li><a href="https://infinitle.com/" dir="ltr">infinitle<wbr>.com</a></li><li><span aria-current="page" dir="ltr">internationalschools<wbr>.ae</span></li><li><a href="https://gulfproperty.ae/ar/" dir="ltr">gulfproperty<wbr>.ae</a></li><li><a href="https://finedining.ae/ar/" dir="ltr">finedining<wbr>.ae</a></li><li><a href="https://uaefz.ae/ar/" dir="ltr">uaefz<wbr>.ae</a></li><li><a href="https://antiaging.ae/ar/" dir="ltr">antiaging<wbr>.ae</a></li><li><a href="https://surgeons.ae/ar/" dir="ltr">surgeons<wbr>.ae</a></li><li><a href="https://oldmoney.ae/ar/" dir="ltr">oldmoney<wbr>.ae</a></li><li><a href="https://elites.ae/ar/" dir="ltr">elites<wbr>.ae</a></li><li><a href="https://dubaimesh.com/ar/" dir="ltr">dubaimesh<wbr>.com</a></li><li><a href="https://dubaiboutiques.com/ar/" dir="ltr">dubaiboutiques<wbr>.com</a></li><li><a href="https://dubaiguidelines.com/ar/" dir="ltr">dubaiguidelines<wbr>.com</a></li><li><a href="https://robos.ae/ar/" dir="ltr">robos<wbr>.ae</a></li><li><a href="https://embodied.ae/ar/" dir="ltr">embodied<wbr>.ae</a></li><li><a href="https://synth.ae/ar/" dir="ltr">synth<wbr>.ae</a></li><li><a href="https://ai1.ae/ar/" dir="ltr">ai1<wbr>.ae</a></li><li><a href="https://arabcamelracing.com/ar/" dir="ltr">arabcamelracing<wbr>.com</a></li></ul>
+<ul><li><a href="https://infinitle.com/" dir="ltr">infinitle<wbr>.com</a></li><li><a href="https://dubaiite.com/ar/" dir="ltr">dubaiite<wbr>.com</a></li><li><span aria-current="page" dir="ltr">internationalschools<wbr>.ae</span></li><li><a href="https://gulfproperty.ae/ar/" dir="ltr">gulfproperty<wbr>.ae</a></li><li><a href="https://finedining.ae/ar/" dir="ltr">finedining<wbr>.ae</a></li><li><a href="https://uaefz.ae/ar/" dir="ltr">uaefz<wbr>.ae</a></li><li><a href="https://antiaging.ae/ar/" dir="ltr">antiaging<wbr>.ae</a></li><li><a href="https://surgeons.ae/ar/" dir="ltr">surgeons<wbr>.ae</a></li><li><a href="https://oldmoney.ae/ar/" dir="ltr">oldmoney<wbr>.ae</a></li><li><a href="https://elites.ae/ar/" dir="ltr">elites<wbr>.ae</a></li><li><a href="https://dubaimesh.com/ar/" dir="ltr">dubaimesh<wbr>.com</a></li><li><a href="https://dubaiboutiques.com/ar/" dir="ltr">dubaiboutiques<wbr>.com</a></li><li><a href="https://dubaiguidelines.com/ar/" dir="ltr">dubaiguidelines<wbr>.com</a></li><li><a href="https://robos.ae/ar/" dir="ltr">robos<wbr>.ae</a></li><li><a href="https://embodied.ae/ar/" dir="ltr">embodied<wbr>.ae</a></li><li><a href="https://synth.ae/ar/" dir="ltr">synth<wbr>.ae</a></li><li><a href="https://ai1.ae/ar/" dir="ltr">ai1<wbr>.ae</a></li><li><a href="https://arabcamelracing.com/ar/" dir="ltr">arabcamelracing<wbr>.com</a></li></ul>
 </nav>
 <div class="f-bottom"><span>© 2026 internationalschools.ae · Infinitle</span><span>جزء من شبكة Infinitle</span></div>
 </div>
 </footer>
 <script defer src="https://infinitle.com/assets/js/infinitle-agent-widget.js" data-site="internationalschools"></script>
+<script>
+(function(){
+  if(window.__infNlBound)return;window.__infNlBound=true;
+  document.querySelectorAll('form[data-inf-nl]').forEach(function(f){
+    f.addEventListener('submit',function(e){
+      e.preventDefault();
+      var st=f.querySelector('.nl-status');
+      var ar=/^ar/i.test(document.documentElement.lang||'');
+      if(!f.checkValidity()){f.reportValidity();return;}
+      var btn=f.querySelector('button[type=submit]');if(btn)btn.disabled=true;
+      if(st)st.textContent=ar?'جارٍ التسجيل…':'Subscribing…';
+      fetch('https://api.web3forms.com/submit',{method:'POST',body:new FormData(f)})
+        .then(function(r){return r.json();})
+        .then(function(d){
+          if(d&&d.success){
+            f.reset();
+            if(st)st.textContent=ar?'تم تسجيلك في النشرة البريدية لشبكة Infinitle.':'Subscribed to the Infinitle network newsletter.';
+          }else{
+            if(st)st.textContent=ar?'تعذّر الإرسال، يرجى المحاولة لاحقاً.':'Could not subscribe right now. Please try again.';
+          }
+        })
+        .catch(function(){if(st)st.textContent=ar?'تعذّر الاتصال، يرجى المحاولة لاحقاً.':'Connection error. Please try again.';})
+        .finally(function(){if(btn)btn.disabled=false;});
+    });
+  });
+})();
+<\/script>
+<script>
+(function(){
+  var f=document.getElementById('site-search');if(!f)return;
+  var q=f.querySelector('input'),items=[].slice.call(document.querySelectorAll('[data-search]'));
+  function run(){var v=q.value.trim().toLowerCase();items.forEach(function(el){var li=el.parentNode;li.hidden=!!v&&(el.getAttribute('data-search')||'').indexOf(v)===-1;});}
+  f.addEventListener('submit',function(e){
+    e.preventDefault();
+    var dir=document.getElementById('directory');
+    if(dir && !items.length){dir.scrollIntoView({behavior:'smooth'});return;}
+    run();
+    var g=document.getElementById('featured')||document.getElementById('categories');
+    if(g)g.scrollIntoView({behavior:'smooth'});
+  });
+  q.addEventListener('input',run);
+})();
+</script>
+<script>(function(){var P=["edu-campus", "edu-u08", "edu-u02", "edu-classroom", "edu-u01", "edu-u03", "edu-u04", "edu-u06", "edu-u07", "edu-sports", "edu-u05", "edu-u09", "edu-u10", "edu-u11", "edu-u12", "edu-u13", "edu-u14"],B="https://infinitle.com/assets/tiles/",AP="\u0635\u0648\u0631\u0629 \u062a\u0648\u0636\u064a\u062d\u064a\u0629 \u2014 ";function dec(){var root=document.getElementById('directory')||document.querySelector('main');if(!root)return;var cards=root.querySelectorAll('.card,.pcard,.gcard,.card-item,.dir-card,.venue-card,.school-card,.project-card,.clinic-card,.zone-card');for(var i=0;i<cards.length;i++){var el=cards[i];if(el.querySelector('img')||el.dataset.infPhoto)continue;el.dataset.infPhoto='1';var h=el.querySelector('h2,h3,h4,.name,.title');var alt=AP+(h?h.textContent.trim().slice(0,80):document.title.slice(0,60));var sp=document.createElement('span');sp.className='card-media';var im=document.createElement('img');im.src=B+P[i%P.length]+'.webp';im.alt=alt;im.width=600;im.height=400;im.loading='lazy';im.decoding='async';sp.appendChild(im);el.insertBefore(sp,el.firstChild);}}if(document.readyState==='loading'){document.addEventListener('DOMContentLoaded',dec);}else{dec();}setTimeout(dec,400);setTimeout(dec,1500);var d=document.getElementById('directory');if(d&&window.MutationObserver){new MutationObserver(dec).observe(d,{childList:true,subtree:true});}})();</script>
+<script>
+(function(){
+  var f=document.getElementById('site-search');if(!f)return;
+  var q=f.querySelector('input'),items=[].slice.call(document.querySelectorAll('[data-search]'));
+  function run(){var v=q.value.trim().toLowerCase();items.forEach(function(el){var li=el.parentNode;li.hidden=!!v&&(el.getAttribute('data-search')||'').indexOf(v)===-1;});}
+  f.addEventListener('submit',function(e){
+    e.preventDefault();
+    var dir=document.getElementById('directory');
+    if(dir && !items.length){dir.scrollIntoView({behavior:'smooth'});return;}
+    run();
+    var g=document.getElementById('featured')||document.getElementById('categories');
+    if(g)g.scrollIntoView({behavior:'smooth'});
+  });
+  q.addEventListener('input',run);
+})();
+</script>
+<script>(function(){var P=["edu-campus", "edu-u08", "edu-u02", "edu-classroom", "edu-u01", "edu-u03", "edu-u04", "edu-u06", "edu-u07", "edu-sports", "edu-u05", "edu-u09", "edu-u10", "edu-u11", "edu-u12", "edu-u13", "edu-u14"],B="https://infinitle.com/assets/tiles/",AP="\u0635\u0648\u0631\u0629 \u062a\u0648\u0636\u064a\u062d\u064a\u0629 \u2014 ";function dec(){var root=document.getElementById('directory')||document.querySelector('main');if(!root)return;var cards=root.querySelectorAll('.card,.pcard,.gcard,.card-item,.dir-card,.venue-card,.school-card,.project-card,.clinic-card,.zone-card');for(var i=0;i<cards.length;i++){var el=cards[i];if(el.querySelector('img')||el.dataset.infPhoto)continue;el.dataset.infPhoto='1';var h=el.querySelector('h2,h3,h4,.name,.title');var alt=AP+(h?h.textContent.trim().slice(0,80):document.title.slice(0,60));var sp=document.createElement('span');sp.className='card-media';var im=document.createElement('img');im.src=B+P[i%P.length]+'.webp';im.alt=alt;im.width=600;im.height=400;im.loading='lazy';im.decoding='async';sp.appendChild(im);el.insertBefore(sp,el.firstChild);}}if(document.readyState==='loading'){document.addEventListener('DOMContentLoaded',dec);}else{dec();}setTimeout(dec,400);setTimeout(dec,1500);var d=document.getElementById('directory');if(d&&window.MutationObserver){new MutationObserver(dec).observe(d,{childList:true,subtree:true});}})();</script>
 <script>
 (function(){
   var f=document.getElementById('site-search');if(!f)return;
