@@ -465,7 +465,7 @@ main .inf-net,main .inf-network{display:none}
     });
   });
 })();
-<\/script>
+</script>
 <script>(function(){var P=["edu-campus", "edu-u08", "edu-u02", "edu-classroom", "edu-u01", "edu-u03", "edu-u04", "edu-u06", "edu-u07", "edu-sports", "edu-u05", "edu-u09", "edu-u10", "edu-u11", "edu-u12", "edu-u13", "edu-u14"],B="https://infinitle.com/assets/tiles/",AP="Editorial photo \u2014 ";function dec(){var root=document.getElementById('directory')||document.querySelector('main');if(!root)return;var cards=root.querySelectorAll('.card,.pcard,.gcard,.card-item,.dir-card,.venue-card,.school-card,.project-card,.clinic-card,.zone-card');for(var i=0;i<cards.length;i++){var el=cards[i];if(el.querySelector('img')||el.dataset.infPhoto)continue;el.dataset.infPhoto='1';var h=el.querySelector('h2,h3,h4,.name,.title');var alt=AP+(h?h.textContent.trim().slice(0,80):document.title.slice(0,60));var sp=document.createElement('span');sp.className='card-media';var im=document.createElement('img');im.src=B+P[i%P.length]+'.webp';im.alt=alt;im.width=600;im.height=400;im.loading='lazy';im.decoding='async';sp.appendChild(im);el.insertBefore(sp,el.firstChild);}}if(document.readyState==='loading'){document.addEventListener('DOMContentLoaded',dec);}else{dec();}setTimeout(dec,400);setTimeout(dec,1500);var d=document.getElementById('directory');if(d&&window.MutationObserver){new MutationObserver(dec).observe(d,{childList:true,subtree:true});}})();</script>
 <script>
 (function(){
