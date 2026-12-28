@@ -36,7 +36,7 @@
   const fact = (k,v) => `<div><dt>${k}</dt><dd>${v||NP}</dd></div>`;
   const parts = (s.partnerships||[]).length ? `<ul style="margin:0;padding-left:18px">${s.partnerships.map(p=>`<li>${E(p.name)}</li>`).join('')}</ul><p class="note">Group affiliations are taken from the school's official name or the regulator's operator field. University partnerships and sister-school agreements are not published in regulator data.</p>` : `<p class="np">No group affiliation or partnership published.</p>`;
   const map = (s.lat && s.lng) ? `<iframe class="map" loading="lazy" title="Map" src="https://www.openstreetmap.org/export/embed.html?bbox=${s.lng-0.012}%2C${s.lat-0.008}%2C${s.lng+0.012}%2C${s.lat+0.008}&layer=mapnik&marker=${s.lat}%2C${s.lng}"></iframe><p class="note"><a href="https://www.openstreetmap.org/?mlat=${s.lat}&mlon=${s.lng}#map=16/${s.lat}/${s.lng}" target="_blank" rel="noopener">Open larger map</a></p>` : '';
-  const contact = [s.website?`<a href="${E(s.website)}" target="_blank" rel="noopener nofollow">🌐 ${E(s.website.replace(/^https?:\/\//,'').replace(/\/$/,''))}</a>`:'', s.phone?`<a href="tel:${E(s.phone.replace(/[^\d+]/g,''))}">☎ ${E(s.phone)}</a>`:'', s.email?`<a href="mailto:${E(s.email)}">✉ ${E(s.email)}</a>`:''].join('') || '<p class="np">No contact details published.</p>';
+  const contact = [s.website?`<a href="${E(s.website)}" target="_blank" rel="noopener nofollow">Official website ↗ ${E(s.website.replace(/^https?:\/\//,'').replace(/\/$/,''))}</a>`:'<span class="np">No verified website</span>', s.phone?`<a href="tel:${E(s.phone.replace(/[^\d+]/g,''))}">☎ ${E(s.phone)}</a>`:'', s.email?`<a href="mailto:${E(s.email)}">✉ ${E(s.email)}</a>`:''].join('') || '<p class="np">No contact details published.</p>';
 
   root.innerHTML = `
   <div class="d-hero"><div class="container">
@@ -59,7 +59,7 @@
       <div class="panel"><h2>Annual tuition fees</h2>${feeHtml}</div>
       <div class="panel"><h2>Inspection rating</h2>${ratingHtml}</div>
       <div class="panel"><h2>Group &amp; partnerships</h2>${parts}</div>
-      <div class="panel"><h2>Sources</h2><ul class="src" style="padding-left:18px;margin:0">${s.sources.map(x=>`<li><a href="${E(x.url)}" target="_blank" rel="noopener">${E(x.label)}</a></li>`).join('')}</ul>
+      <div class="panel"><h2>Sources</h2><p class="note" style="margin-top:0">Links checked 2026-12-28.</p><ul class="src" style="padding-left:18px;margin:0">${s.sources.map(x=>`<li><a href="${E(x.url)}" target="_blank" rel="noopener">${E(x.label)}</a></li>`).join('')}</ul>
         ${s.secondary_source?'<p class="note">This emirate has no public regulator directory. The entry comes from an independent guide and is indicative only.</p>':''}
         <p class="note">Data can change. Always confirm fees, places and ratings with the school and the regulator.</p></div>
     </div>
