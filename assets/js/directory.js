@@ -87,6 +87,7 @@
     return `<article class="card">
       <div class="top"><div class="mono" aria-hidden="true">${ISA.esc(ISA.initials(s.name))}</div>
         <div style="flex:1;min-width:0"><h3><a href="${(/^ar\b/i.test(document.documentElement.lang||'')?'/ar/':'/')}school/${encodeURIComponent(s.id)}.html">${ISA.esc(s.name)}</a></h3><div class="loc">${ISA.esc(loc)}</div></div></div>
+      ${s.website?`<div class="entity-link"><a href="${ISA.esc(s.website)}" target="_blank" rel="noopener">Official website ↗</a></div>`:'<div class="entity-link"><span class="np">No verified website</span></div>'}
       <div class="tags">${s.curricula.map(c=>`<span class="tag cur">${ISA.esc(c)}</span>`).join('') || (s.curriculum_raw?`<span class="tag cur">${ISA.esc(s.curriculum_raw)}</span>`:'<span class="tag">Curriculum not published</span>')}${s.grades?`<span class="tag">${ISA.esc(s.grades.length>22?s.grades.slice(0,22)+'…':s.grades)}</span>`:''}</div>
       ${(s.languages||[]).length?`<div class="langs" title="Languages taught, from the school's website"><span>Languages</span> ${ISA.esc(s.languages.join(' · '))}</div>`:''}
       <div style="display:flex;justify-content:space-between;align-items:center;gap:8px">${ISA.ratingBadge(s)}<label class="cmp"><input type="checkbox" data-id="${s.id}" ${cmp?'checked':''}> Compare</label></div>
