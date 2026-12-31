@@ -2193,7 +2193,7 @@ def main():
     from seo_indexing import apply_seo_indexing
     apply_seo_indexing(ROOT, domain)
 
-    # Build-time safety checks (Items 1 & 9): fail if Python dict reprs or stale site counts exist
+    # Build-time safety checks (Items 1 & 9): fail if Python dict reprs or stale site counts exist (19-site network, 2026-12-31)
     bad_dict = []
     bad_stale = []
     stale_re = re.compile(r"\b(?:14|15|16|17|18)[\s-]site\b", re.I)
