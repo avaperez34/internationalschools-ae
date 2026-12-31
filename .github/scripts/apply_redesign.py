@@ -642,6 +642,11 @@ def apply_logo_removal_sweep(root):
             _nh = _nh.replace('infinitle-agent-widget.css?v=20261231-ghost&', 'infinitle-agent-widget.css?v=20261231-ghost2&')
             _nh = _nh.replace('infinitle-agent-widget.js?v=20261227-r6', 'infinitle-agent-widget.js?v=20261231-ghost2')
             _nh = _nh.replace('infinitle-agent-widget.js?v=20261231-ghost"', 'infinitle-agent-widget.js?v=20261231-ghost2"')
+            _nh = _nh.replace('infinitle-agent-widget.css"', 'infinitle-agent-widget.css?v=20261231-ghost2"')
+            _nh = _nh.replace('infinitle-agent-widget.js"', 'infinitle-agent-widget.js?v=20261231-ghost2"')
+            _nh = _nh.replace('logo-light.svg"', 'logo-light.svg?v=20261231-ghost"')
+            _nh = _nh.replace('infinitle-logo.svg"', 'infinitle-logo.svg?v=20261231-ghost"')
+            _nh = _nh.replace('favicon.svg"', 'favicon.svg?v=20261231-ghost"')
             if _nh != _h:
                 open(_fp, "w", encoding="utf-8").write(_nh)
 
