@@ -512,3 +512,10 @@ html body [style*="background:rgb(255"]:not(img):not(iframe):not(canvas):not(svg
 html body [style*="background-color:rgb(255"]:not(img):not(iframe):not(canvas):not(svg){background:#161a1f!important;background-image:none!important;color:#e8edf2!important;border-color:#3a4249!important;box-shadow:none!important}
 html body [style*="background:#fff"] *,html body [style*="background:white"] *,
 html body [style*="background:#f8fafc"] *{color:#e8edf2!important}
+
+@keyframes ghostFloat{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-3px) rotate(2deg)}}
+/* Ghost harmonise 2026-12-31: header/footer old badger/infinity/wordmark -> Ghost mark only */
+.brand-logo{display:none!important}
+.brand img[src*="logo-light"],.brand img[src*="logo.svg"],.site-footer img[src*="logo-light"],.site-footer .network img,img[src*="infinitle-logo"],.ghost-logo{width:44px!important;height:36px!important;object-fit:cover;border-radius:10px;background:#000;flex:none;animation:ghostFloat 3.2s ease-in-out infinite}
+.inf-spin{animation:none!important;display:inline-flex}
+@media (prefers-reduced-motion:reduce){.brand img,.site-footer img,.ghost-logo{animation:none!important}}
